@@ -7,9 +7,22 @@
  *  - unit.status: "next"=来週の予習 / "review"=やった単元の復習 / "bank"=いつでも
  */
 window.RE_CONTENT = {
-  version: "2026-11-21",
+  version: "2026-11-29",
 
   units: [
+    {
+      id: "m13-ghost",
+      status: "next",
+      when: "Week of 30 Nov",
+      title: "Hamlet: the ghost scene & suspense",
+      ja: "Hamlet の亡霊の場面（登場人物の気持ち・ロールプレイ）／サスペンス（緊張感）を生む書き方",
+      source: "Michaelmas W14 ニュースレター（11/27・/news/13934）：亡霊の場面を扱う。ロールプレイでその場面の登場人物の気持ちを考え、サスペンスのある文章を書く技法を学ぶ（本文は使わず、例文はすべて自作）",
+      speak: [
+        "You are a guard on the castle wall at midnight. In a whisper, say three sentences: one thing you see, one thing you hear, and how your body feels.",
+        "Hot seat: ask someone at home to interview you as Hamlet just after the Ghost has gone. Answer every question as “I”.",
+        "Tell a spooky moment in four sentences. Make the first three slow and detailed, and the last one only two or three words long."
+      ]
+    },
     {
       id: "m12-shakespeare",
       status: "review",
@@ -38,7 +51,7 @@ window.RE_CONTENT = {
     },
     {
       id: "m11-hamlet",
-      status: "next",
+      status: "review",
       when: "Week of 23 Nov",
       title: "Hamlet: plot, themes & characters",
       ja: "Hamlet のあらすじを要約する・主なテーマ・登場人物（＋シェイクスピアの言葉・劇の用語）",
@@ -200,7 +213,9 @@ window.RE_CONTENT = {
     "sequencing": { en: "Putting events in order", ja: "出来事を順番に並べる" },
     "setting-writing": { en: "Describing a setting", ja: "舞台（場所・時・雰囲気）を描く" },
     "biography": { en: "Writing a biography", ja: "伝記の書き方（三人称・過去形・時系列・事実）" },
-    "shakespeare-life": { en: "Shakespeare’s life", ja: "シェイクスピアの生涯" }
+    "shakespeare-life": { en: "Shakespeare’s life", ja: "シェイクスピアの生涯" },
+    "character-feelings": { en: "How characters feel in a scene", ja: "場面の中の登場人物の気持ち（ロールプレイ）" },
+    "suspense": { en: "Building suspense", ja: "サスペンス（緊張感）を生む書き方" }
   },
 
   items: [
@@ -1616,6 +1631,136 @@ window.RE_CONTENT = {
         "He died in 1616."
       ], a: 1,
       why: "A strong opening says WHO the person is, WHY they matter, and WHEN and WHERE they were born — all in one sentence. Starting with the death date would be the end, not the beginning.",
-      hint: "誰・なぜ有名・いつどこで生まれたか" }
+      hint: "誰・なぜ有名・いつどこで生まれたか" },
+
+    /* ───────── m13-ghost : character-feelings（W14・11/27 号：亡霊の場面） ───────── */
+    { id: "gh-fe-01", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "At the start of Hamlet, the guards tell Horatio they have seen a ghost on the castle walls. Before he sees it himself, how does Horatio feel?",
+      options: ["He is terrified and wants to run away.", "He is doubtful: he thinks they have imagined it.", "He is delighted and wants to meet it.", "He is bored and falls asleep."], a: 1,
+      why: "Horatio is a scholar and does not believe in the ghost at first. That is why it matters so much when even HE sees it.",
+      hint: "はじめは信じていない（doubtful＝うたがっている）" },
+    { id: "gh-fe-02", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "When the Ghost appears, Horatio turns pale and trembles. What has happened to his feelings?",
+      options: ["His doubt has turned into fear and amazement.", "He has become angry with the guards.", "He feels proud of himself.", "Nothing has changed."], a: 0,
+      why: "Going pale and trembling are signs of fear. Horatio’s feelings change in a moment — from “I don’t believe it” to fear and wonder.",
+      hint: "青ざめる・ふるえる＝こわい。気持ちが変わった" },
+    { id: "gh-fe-03", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "The guards have already seen the Ghost twice. Why do they ask Horatio to come and watch with them?",
+      options: ["They want him to do their job for them.", "They want to play a trick on him.", "They are uneasy, and want someone they trust to see it too and perhaps speak to it.", "They think he is the Ghost."], a: 2,
+      why: "The guards are frightened and unsure what the Ghost means. Horatio is educated and trusted, so they hope he can confirm what they saw and talk to it.",
+      hint: "不安なので、信頼できる人にも見てほしい" },
+    { id: "gh-fe-04", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "Hamlet is told that a ghost that looks like his dead father has been seen. He fires question after question: When? Where? Did it speak? What do these quick questions show?",
+      options: ["He is not very interested.", "He thinks it is a joke.", "He is sleepy.", "He is shocked and desperate to know more."], a: 3,
+      why: "Lots of short, quick questions show a mind that is racing. Hamlet is shaken, and he badly wants the truth.",
+      hint: "次々に質問する＝おどろいて、もっと知りたい" },
+    { id: "gh-fe-05", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "The Ghost beckons Hamlet to follow it. His friends try to hold him back, but he goes alone. What does this tell us about how Hamlet feels?",
+      options: ["His need to know the truth is stronger than his fear.", "He does not care about his friends.", "He feels nothing at all.", "He is sure the Ghost is friendly."], a: 0,
+      why: "Hamlet may well be afraid — his friends certainly are — but his need to find out about his father is stronger. Characters often feel two things at once.",
+      hint: "こわさより「知りたい」が強い" },
+    { id: "gh-fe-06", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "The Ghost tells Hamlet that his father was murdered by Claudius, and asks Hamlet to remember him. Which mix of feelings fits Hamlet best at that moment?",
+      options: ["calm and cheerful", "bored and tired", "horror, anger and a heavy sense of duty", "proud and excited"], a: 2,
+      why: "He is horrified by the crime, angry with his uncle, and now carries a promise he must keep. In role play, try to show more than one feeling at a time.",
+      hint: "ぞっとする・怒り・重い責任" },
+    { id: "gh-fe-07", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "In role play you speak AS the character. Which answer is in role as a guard who has just seen the Ghost?",
+      options: ["The guard was probably quite scared.", "I could not move. My hands were shaking so much I nearly dropped my spear.", "Guards in old castles worked at night.", "Shakespeare wrote this scene to scare the audience."], a: 1,
+      why: "In role, you say “I” and describe what you saw and felt in that moment. The other answers talk ABOUT the guard from the outside.",
+      hint: "in role ＝ その人になりきって「I」で話す" },
+    { id: "gh-fe-08", unit: "m13-ghost", skill: "character-feelings", type: "mc",
+      q: "Which sentence SHOWS that a character is afraid, instead of just telling us?",
+      options: ["She was very scared.", "She felt afraid of the dark.", "It was a frightening night for her.", "Her breath caught, and she pressed her back against the cold wall."], a: 3,
+      why: "Showing means describing what the body does — breath catching, pressing against a wall — so the reader works out the feeling. The others simply name the feeling.",
+      hint: "show, don’t tell：体の反応で伝える" },
+
+    /* ───────── m13-ghost : suspense ───────── */
+    { id: "gh-su-01", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "What is SUSPENSE in a story?",
+      options: ["the tense feeling of waiting to find out what will happen", "a happy ending", "a list of the characters", "the place where the story is set"], a: 0,
+      why: "Suspense is the nervous waiting. The writer makes us want to know what happens next — and then makes us wait for it.",
+      hint: "「どうなるの？」と待つ、はらはらする気持ち" },
+    { id: "gh-su-02", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "Which version builds the most suspense?",
+      options: [
+        "I heard a noise and I stopped and I listened but there was nothing there, so I carried on.",
+        "There was a noise, which was a bit strange, but it was fine.",
+        "A noise. I stopped. I listened. Nothing.",
+        "I heard a noise once."
+      ], a: 2,
+      why: "Very short sentences make the reader pause again and again, like someone holding their breath. One long, chatty sentence lets the tension leak away.",
+      hint: "短い文をつづけると、息を止めたような感じになる" },
+    { id: "gh-su-03", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "Writers often build suspense by NOT telling us what something is straight away. Which sentence does this?",
+      options: [
+        "A grey cat was sitting on the stairs.",
+        "Something was waiting at the top of the stairs.",
+        "My brother stood at the top of the stairs.",
+        "There were twelve stairs."
+      ], a: 1,
+      why: "“Something” hides the answer, so the reader has to imagine it — and what we imagine is often scarier. Naming it at once ends the mystery.",
+      hint: "something・a shape・it … 正体をかくす" },
+    { id: "gh-su-04", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "“The handle began to turn …” What does the ellipsis ( … ) do here?",
+      options: ["It shows that the sentence is a question.", "It shows that someone is shouting.", "It shows that a word is spelled wrongly.", "It makes the reader pause and wonder what comes next."], a: 3,
+      why: "An ellipsis leaves the moment hanging. The reader has to wait — and waiting is what suspense is made of.",
+      hint: "… ＝ 間（ま）を作って、先を想像させる" },
+    { id: "gh-su-05", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "In the dark we cannot see much, so writers use other senses. Which detail builds suspense best?",
+      options: [
+        "Somewhere below, a single footstep scraped on the stone.",
+        "The room was painted a pleasant yellow.",
+        "Dinner had been pasta with cheese.",
+        "The clock on the wall was round."
+      ], a: 0,
+      why: "One small sound in the silence makes the reader ask: who is there? The other details are calm and tell us nothing is about to happen.",
+      hint: "しずけさの中の、小さな音" },
+    { id: "gh-su-06", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "A scary moment may last only five seconds, but a writer can spend a whole paragraph on it. Why?",
+      options: [
+        "To make the story longer for no reason.",
+        "To slow the moment down, so the reader has to wait for what happens.",
+        "Because the writer has forgotten the plot.",
+        "To give the reader a rest."
+      ], a: 1,
+      why: "Slowing down time — describing each tiny thing the character notices — stretches the waiting. The longer we wait, the more tense we feel.",
+      hint: "時間をゆっくりにして、待たせる" },
+    { id: "gh-su-07", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "“Who — or what — was standing behind the curtain?” Which technique is the writer using to build suspense?",
+      options: ["a simile", "alliteration", "a question that is left unanswered", "a list of three"], a: 2,
+      why: "A question with no answer puts the worry straight into the reader’s head. We read on to find out.",
+      hint: "答えのない問いかけで、読者に考えさせる" },
+    { id: "gh-su-08", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "The very first scene of Hamlet, where the guards and Horatio see the Ghost, takes place at midnight, in the freezing cold, on the high walls of a castle. Why is this setting a good choice?",
+      options: [
+        "Darkness and cold make the audience feel uneasy before anything has even happened.",
+        "Midnight is when most people eat dinner.",
+        "Castles are always cheerful places.",
+        "It makes the scene funny."
+      ], a: 0,
+      why: "Setting builds mood. The dark and the cold put the audience on edge, so they are already tense when the Ghost walks in.",
+      hint: "暗さ・寒さ＝不安な雰囲気（mood）" },
+    { id: "gh-su-09", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "Which ending to a paragraph leaves the reader in the most suspense?",
+      options: [
+        "So everything was fine, and we all went home.",
+        "It turned out to be the wind, as usual.",
+        "The end.",
+        "Behind me, very softly, the door clicked shut."
+      ], a: 3,
+      why: "A cliffhanger stops at the most worrying moment and does not explain it. The other endings solve the problem, so the tension disappears.",
+      hint: "cliffhanger：いちばん気になるところで止める" },
+    { id: "gh-su-10", unit: "m13-ghost", skill: "suspense", type: "mc",
+      q: "Choose the verb that builds the most suspense: “A shadow ___ along the wall towards her.”",
+      options: ["went", "crept", "walked", "moved"], a: 1,
+      why: "“Crept” is slow, quiet and secretive — it sounds like something that does not want to be noticed. The other verbs are plain and tell us little.",
+      hint: "しのびよる感じの動詞は？" },
+    { id: "gh-su-c1", unit: "m13-ghost", skill: "suspense", type: "card",
+      word: "apparition", def: "A ghost, or a ghost-like figure that appears suddenly.",
+      ja: "亡霊・幽霊（ふいに現れるすがた）", ex: "A pale apparition drifted across the courtyard and was gone." },
+    { id: "gh-su-c2", unit: "m13-ghost", skill: "suspense", type: "card",
+      word: "dread", def: "A strong fear of something that is going to happen, or might happen.",
+      ja: "（これから起こることへの）強いおそれ", ex: "With a feeling of dread, he reached for the handle." }
   ]
 };
