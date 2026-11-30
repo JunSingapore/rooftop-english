@@ -160,6 +160,10 @@ p { margin: 0; }
 
 .stage { display: flex; flex-direction: column; gap: 22px; }
 .q { font-size: 25px; line-height: 1.45; text-wrap: pretty; }
+.passage { font-size: 20px; line-height: 1.6; margin: 0 0 18px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--lamp-ink); border-radius: 14px; text-wrap: pretty; }
+.passage + .q { font-size: 22px; }
+.passage .p-title { display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.passage.mini { font-size: 14px; line-height: 1.5; padding: 8px 10px; margin: 0 0 6px; border-left-width: 3px; }
 .blank {
   display: inline-block; min-width: 4.2em; border-bottom: 3px solid var(--ink);
   padding: 0 4px; line-height: 1.1; text-align: center;
@@ -363,15 +367,23 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
   }
 
   /* ── session building ── */
-  function builder() {
-    var picked = [];
+  function builder(cap) {
+    var picked = [], hard = 0;   // hard＝この回に入れた挑戦問題（level 2）の数。どの経路から入っても cap まで
     function has(id) { for (var i = 0; i < picked.length; i++) if (picked[i].id === id) return true; return false; }
     // 直前の回で出したものだけ外す（週1回・まとめてやる使い方に合わせる）
     function addFrom(list, n, why, extra) {
       var k = 0;
       for (var i = 0; i < list.length && k < n && picked.length < LIMIT; i++) {
         var it = list[i];
-        if (!has(it.id) && !tooSoon(it.id)) { picked.push({ id: it.id, why: why, follow: extra }); k++; }
+        if (has(it.id) || tooSoon(it.id)) continue;
+        var w = why;
+        if (it.level === 2) {
+          var seen = !!rec(it.id);
+          if (hard >= cap || (seen && !isDue(it.id))) continue;   // 上限まで／既習は出しどきが来たものだけ
+          if (seen && why === "new") w = "review";
+          hard++;
+        }
+        picked.push({ id: it.id, why: w, follow: extra }); k++;
       }
     }
     // 誤答の予約：同じ技能の、元とは別の問題を1問ずつ
@@ -384,7 +396,13 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
   }
 
   function buildMix() {
-    var b = builder();
+    // 挑戦枠（level 2・2026-11-30）：まだ出していないものを先に、次に出しどきが来たもの。1回3問まで（Longer round は5問）。
+    // 正答率が9割を超えて易しすぎたため。箱・期日の仕組みはそのまま。上限は builder が回全体で数える（復習・追試の経路から入る分も含む）
+    var chN = LIMIT > 15 ? 5 : 3, ch = C.items.filter(function (it) { return it.level === 2; });
+    var b = builder(chN);
+    var nowU = C.units.filter(function (u) { return u.status === "next"; }).map(function (u) { return u.id; });
+    b.addFrom(shuffle(ch.filter(function (it) { return !rec(it.id); })).sort(function (x, y) { return (nowU.indexOf(x.unit) >= 0 ? 0 : 1) - (nowU.indexOf(y.unit) >= 0 ? 0 : 1); }), chN, "new");   // 今週の単元を先に
+    b.addFrom(rank(ch.filter(function (it) { return rec(it.id) && isDue(it.id); })), chN, "review");
     var due = C.items.filter(function (it) { return isDue(it.id); })
       .sort(function (x, y) { return rec(x.id).due < rec(y.id).due ? -1 : 1; });
     b.addFrom(due, Math.ceil(LIMIT * 0.5), "review");
@@ -406,7 +424,7 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
   }
 
   function buildUnit(uid) {
-    var b = builder();
+    var b = builder(5);   // 単元だけの回でも挑戦問題は5問まで
     var items = C.items.filter(function (it) { return it.unit === uid; });
     var skills = items.map(function (it) { return it.skill; });
     b.addFrom(items.filter(function (it) { return isDue(it.id); }), LIMIT, "review");
@@ -615,11 +633,16 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
     return h + "</div></div>";
   }
 
+  // 文章つきの問題：問いの上に文章（題つき）。結果・保護者メモでは mini＝小さく全文
+  function passageHTML(it, mini) {
+    if (!it.passage) return "";
+    return '<div class="passage' + (mini ? " mini" : "") + '">' + (it.ptitle ? '<span class="p-title">' + esc(it.ptitle) + "</span>" : "") + esc(it.passage) + "</div>";
+  }
   function mcHTML(it, cur) {
     if (!cur.order) cur.order = shuffle(it.options.map(function (_, k) { return k; }));
     var ans = ui.answered;
     var two = it.options.every(function (o) { return o.length <= 16; });
-    var h = '<p class="q">' + fmtQ(it.q, ans ? it.options[it.a] : null) + "</p>";
+    var h = passageHTML(it) + '<p class="q">' + fmtQ(it.q, ans ? it.options[it.a] : null) + "</p>";
     h += '<div class="opts' + (two ? " two" : "") + '">';
     cur.order.forEach(function (oi, k) {
       var cls = "opt", mark = "";
@@ -764,7 +787,7 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
       h += '<section style="display:flex;flex-direction:column;gap:12px"><h3>Worth another look</h3><ul class="recap">';
       missed.forEach(function (a) {
         var it = byId[a.id];
-        h += "<li><span>" + (it.type === "card" ? "<strong>" + esc(it.word) + "</strong> — " + esc(it.def) : fmtQ(it.q, null)) + "</span>" + (it.type === "card" ? "" : '<span class="a">✓ ' + esc(correctText(it)) + "</span>") + "</li>";
+        h += "<li><span>" + (it.type === "card" ? "<strong>" + esc(it.word) + "</strong> — " + esc(it.def) : passageHTML(it, true) + fmtQ(it.q, null)) + "</span>" + (it.type === "card" ? "" : '<span class="a">✓ ' + esc(correctText(it)) + "</span>") + "</li>";
       });
       h += "</ul></section>";
     }
@@ -792,7 +815,7 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
       h += '<section style="display:flex;flex-direction:column;gap:12px"><h3>Worth another look</h3><ul class="recap">';
       missed.forEach(function (a) {
         var it = byId[a.id];
-        h += "<li><span>" + (it.type === "card" ? "<strong>" + esc(it.word) + "</strong> — " + esc(it.def) : fmtQ(it.q, null)) + "</span>" +
+        h += "<li><span>" + (it.type === "card" ? "<strong>" + esc(it.word) + "</strong> — " + esc(it.def) : passageHTML(it, true) + fmtQ(it.q, null)) + "</span>" +
           (it.type === "card" ? "" : '<span class="a">✓ ' + esc(correctText(it)) + "</span>") + "</li>";
       });
       h += '</ul><p class="muted small">These come back next time you play — with a different question on the same skill.</p></section>';
@@ -870,7 +893,7 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
       h += '<ul class="missed">';
       sm.missed.forEach(function (m) {
         var it = byId[m.id];
-        h += "<li><span>" + esc(promptText(it)).slice(0, 140) + '<br><span class="small" style="color:var(--good)">正解：' + esc(correctText(it)) + '</span></span><span class="cnt">×' + m.wrong + "</span></li>";
+        h += "<li><span>" + passageHTML(it, true) + esc(promptText(it)).slice(0, 140) + '<br><span class="small" style="color:var(--good)">正解：' + esc(correctText(it)) + '</span></span><span class="cnt">×' + m.wrong + "</span></li>";
       });
       h += "</ul>";
     }
