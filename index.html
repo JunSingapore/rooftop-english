@@ -160,7 +160,7 @@ p { margin: 0; }
 
 .stage { display: flex; flex-direction: column; gap: 22px; }
 .q { font-size: 25px; line-height: 1.45; text-wrap: pretty; }
-.passage { font-size: 20px; line-height: 1.6; margin: 0 0 18px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--lamp-ink); border-radius: 14px; text-wrap: pretty; }
+.passage { white-space: pre-line; font-size: 20px; line-height: 1.6; margin: 0 0 18px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--lamp-ink); border-radius: 14px; text-wrap: pretty; }
 .passage + .q { font-size: 22px; }
 .passage .p-title { display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .passage.mini { font-size: 14px; line-height: 1.5; padding: 8px 10px; margin: 0 0 6px; border-left-width: 3px; }
@@ -434,7 +434,7 @@ textarea { width: 100%; min-height: 120px; font: 13px/1.4 ui-monospace, Menlo, m
     var q = shuffle(b.picked);
     // 混ぜて出す：別の単元の、出しどきが来た既習の問題を最大2問、4問目以降に差し込む（同じ技能を優先・未習は混ぜない）
     if (q.length >= 6) {
-      var mix = rank(C.items.filter(function (it) { var r = rec(it.id); return it.unit !== uid && r && r.seen && isDue(it.id) && !b.has(it.id); }));
+      var mix = rank(C.items.filter(function (it) { var r = rec(it.id); return it.unit !== uid && it.level !== 2 && r && r.seen && isDue(it.id) && !b.has(it.id); }));   // 挑戦問題は混ぜない（5問の上限を超えないように・2026-12-19 Codex 指摘）
       mix.sort(function (x, y) { return (skills.indexOf(x.skill) >= 0 ? 0 : 1) - (skills.indexOf(y.skill) >= 0 ? 0 : 1); });
       var slots = []; for (var k = 3; k < q.length; k++) slots.push(k);
       shuffle(slots).slice(0, Math.min(2, mix.length)).forEach(function (k, j) { q[k] = { id: mix[j].id, why: "mixin" }; });
